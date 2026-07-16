@@ -16,11 +16,7 @@ replicas:
   - name: images-api
     count: 1
 patches:
-  - patch: |-
-      $patch: delete
-      apiVersion: getambassador.io/v2
-      kind: Mapping
-      metadata: { name: images-api }
+  # Ambassador Mapping KEPT (Emissary routes /images/ → this service, rewrite /).
   - target: { kind: Deployment, name: images-api }
     patch: |-
       - op: remove
