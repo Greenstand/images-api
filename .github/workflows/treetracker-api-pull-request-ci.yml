@@ -15,12 +15,12 @@ jobs:
   test:
     name: Run all tests
     runs-on: ubuntu-latest
-    container: node:10.18-jessie
+    container: node:16.20.2-bullseye
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Use Node.js 16.x
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v4
         with:
           node-version: '16.x'
       - name: npm clean install
